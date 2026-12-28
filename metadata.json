@@ -1,0 +1,5 @@
+{
+  "name": "EXORE - Flashcard Learning System",
+  "description": "A modern, student-friendly, interactive flashcard learning system for competitive exams with gamification elements.",
+  "requestFramePermissions": ["camera", "microphone"]
+}

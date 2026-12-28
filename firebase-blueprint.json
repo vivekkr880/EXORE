@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and progress",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "points": { "type": "number" },
+        "level": { "type": "number" },
+        "badges": { "type": "array", "items": { "type": "string" } },
+        "streak": { "type": "number" },
+        "lastStudyDate": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "A single flashcard",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "exam": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["exam", "subject", "topic", "question", "answer"]
+    },
+    "Progress": {
+      "title": "Progress",
+      "description": "User progress on a specific flashcard",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "cardId": { "type": "string" },
+        "status": { "type": "string", "enum": ["known", "revise"] },
+        "lastReviewed": { "type": "string" }
+      },
+      "required": ["userId", "cardId", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/flashcards/{cardId}": {
+      "schema": "Flashcard",
+      "description": "Flashcard database"
+    },
+    "/users/{userId}/progress/{cardId}": {
+      "schema": "Progress",
+      "description": "User-specific card progress"
+    }
+  }
+}
